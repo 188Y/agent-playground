@@ -1,0 +1,18 @@
+# 虚拟环境与构建产物
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 工具缓存（第 2 项装上 ruff/mypy 后会产生）
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# 密钥与项目数据
+.env
+.workbuddy/

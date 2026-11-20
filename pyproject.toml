@@ -1,0 +1,14 @@
+[build-system]               # ① 用什么工具构建 → pip 才知道怎么装
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]                       # ② 身份证：叫什么、什么版本、依赖谁
+name = "agent-playground"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]               # ③ 装完在命令行多一个命令 ← 这条最容易漏
+agent-playground = "app.main:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "core*", "services*", "tools*"]   # ④ 只打这四个，tests 不进包

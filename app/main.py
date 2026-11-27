@@ -4,10 +4,25 @@
 `agent-playground` 命令的入口（见 pyproject.toml 的 [project.scripts]）。
 """
 
+import logging
+
+import typer
+
+from core.logging import setup_logging
+
+logger = logging.getLogger(__name__)
+app = typer.Typer(help="agent-playground 命令行工具")
+
+
+@app.command()
+def hello(name: str = "world") -> None:
+    logger.info("你好, %s", name)
+
 
 def main() -> None:
     """程序主入口。"""
-    print("agent-playground 骨架已就绪。")
+    setup_logging()
+    app()
 
 
 if __name__ == "__main__":

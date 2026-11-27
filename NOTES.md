@@ -5,7 +5,9 @@
 
 ---
 
-## 骨架认知（第 1 周）
+## 第 1 周
+
+### 骨架认知
 
 app/ 入口，组装和启动　　services/ LLM 调用，外部服务
 
@@ -18,8 +20,6 @@ pyproject.toml 统一声明：构建方式，依赖，入口，打包范围
 依赖方向：上层调用下层，下层绝不反向依赖上层（app → services/tools → core）。
 
 ---
-
-## 踩坑记录
 
 ### 坑 1 · pyproject.toml 字符串少一个引号，`pip install -e ".[dev]"` 崩溃
 
@@ -54,4 +54,21 @@ pyproject.toml 统一声明：构建方式，依赖，入口，打包范围
 - **一句话面试版**：编辑器的 import 红线要先区分"静态检查配置问题"和"真实运行错误"——前者靠选对解释器和设置源码根解决，跟代码语法无关。
 
 ### 坑 5· app core services tools test 里面没有创建__init__.py"
+
 - **现象**: 导致在使用mypy是分析不清core 和后续导入的core.logging 哪个包根
+
+---
+
+## 第 2 周
+
+### 坑1· strict=True 下数字不会自动转字符串
+
+- **现象**：LLM 返回 `{"title": 123}`，`model_validate_json` 报 `string_type`。
+
+- **排查过程**：打印 `exc.errors()`，看到 `loc=('title',)`、`type='string_type'`。
+
+- **根因**：`ConfigDict(strict=True)` 关闭了 Pydantic 的宽松强制转换。
+
+- **最终方案**：保留 strict，把错误回灌给模型重试；耗尽后抛 `StructuredParseError` 并保留原文。
+
+- **一句话面试版**：LLM 输出要严格校验，否则类型错误会被悄悄带到下游。

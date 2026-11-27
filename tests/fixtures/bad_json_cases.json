@@ -1,0 +1,5 @@
+{
+  "missing_field": "{\"summary\": \"这是一段足够长的中文摘要，用来通过最小长度校验。\", \"key_points\": [\"切分文档\", \"检索 top4\"]}",
+  "wrong_type": "{\"title\": 123, \"summary\": \"这是一段足够长的中文摘要，用来通过最小长度校验。\", \"key_points\": [\"切分文档\"]}",
+  "extra_field": "{\"title\": \"RAG 入门\", \"summary\": \"这是一段足够长的中文摘要，用来通过最小长度校验。\", \"key_points\": [\"切分文档\"], \"unexpected\": \"不该出现\"}"
+}
